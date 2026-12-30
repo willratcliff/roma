@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Roma</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="description" content="A 3D adventure in ancient Rome, made by Owl, Ezra and Ruben."><link rel="icon" href="data:,">
+<link rel="stylesheet" href="build/game.css?v=2538355fff">
+<style>#pre{position:fixed;inset:0;z-index:99;background:#000;color:#f6ead0;font-family:var(--serif);overflow:hidden;transition:opacity .8s}#pre.gone{opacity:0;pointer-events:none}
+#pre video,#pre .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#pre .pic{object-fit:cover;opacity:.55;transition:opacity 1s}#pre video{opacity:0;transition:opacity .6s}#pre.film video{opacity:1}#pre.film .pic{opacity:0}
+#pre .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1em;transition:opacity .4s}#pre.film .mid{opacity:0;pointer-events:none}
+#pre h1{font:600 clamp(60px,15vw,190px)/1 var(--cap);letter-spacing:.08em;margin:0 -.08em .3em 0;text-shadow:0 4px 40px #000c}
+#pre button{font:600 1.35rem var(--cap);letter-spacing:.06em;color:#1c120c;background:#e9c46a;border:0;border-radius:4px;padding:.65em 2.2em;cursor:pointer}#pre button:hover,#pre button:focus-visible{background:#f4d88c;outline:2px solid #f6ead0;outline-offset:3px}
+#pre .say{max-width:34em;line-height:1.5;margin:1.3em 0 0;font-size:1.05rem;text-shadow:0 1px 8px #000}
+#pre .low{position:absolute;left:3vw;right:3vw;bottom:2.4vh;display:flex;gap:1.4em;align-items:center;font-size:1rem;text-shadow:0 1px 6px #000}#pre .bar{flex:1;height:5px;background:#f6ead02e;border-radius:3px;overflow:hidden;border:0;margin:0;box-shadow:none}#pre .bar b{position:static;display:block;height:100%;width:0;background:#e9c46a;transition:width .3s}#pre .low span{min-width:16em}#pre.bad .bar b{background:#d4584a}#pre #skip{background:#1c120ccc;color:#f6ead0;box-shadow:inset 0 0 0 1px #f6ead088}#pre .low button{font-size:1.05rem;padding:.45em 1.3em}[hidden]{display:none!important}</style></head>
+<body><canvas id="view"></canvas><div id="ui"></div>
+<div id="pre"><img class="pic" src="data/poster.jpg" alt=""><video playsinline preload="none"></video>
+<div class="mid"><h1>ROMA</h1><button id="play" hidden>Play</button><p class="say"></p></div>
+<div class="low" hidden><span></span><div class="bar"><b></b></div><button id="again" hidden>Try again</button><button id="skip" hidden>Skip</button></div></div>
+<script>const FILES=[["data/surfaces.6325a3575f.bin", 4459507, 5910270], ["data/game.b54ae64cca.bin", 27130212, 53407768]],STORY=["story/story.js?v=1d98ea2c7e", "story/opening.js?v=831055829f", "story/side-quests.js?v=4b437fdf67", "story/countryside.js?v=323ba710ca", "story/myths.js?v=1fddc7829b"],FILM="data/opening.21b49a663d.mp4";
+(async()=>{const $=q=>document.querySelector(q),pre=$('#pre'),vid=$('#pre video'),low=$('#pre .low'),txt=$('#pre .low span'),bar=$('#pre .low .bar b'),say=$('#pre .say'),play=$('#play'),skip=$('#skip'),again=$('#again'),K='rome80.';
+const keys=()=>{try{return Object.keys(localStorage).filter(k=>k.startsWith(K))}catch{return[]}},wait=t=>new Promise(r=>setTimeout(r,t));
+/* The game loads its page once more when it finds nothing at all in the store (see saves.js). Doing that here, before the big download, saves the wait. */
+if(!keys().length&&!/[?&]look=/.test(location.search)){try{localStorage.setItem(K+'looked','1')}catch{}location.replace(location.pathname+(location.search?location.search+'&':'?')+'look=2');return}
+const back=keys().some(k=>/^rome80\.slot/.test(k)),touch=matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches;
+let film=0,ready=0,gone=0,got=0,bad=0;const ALL=FILES.reduce((a,f)=>a+f[1],0),MB=n=>Math.round(n/1e6);
+/* nothing pressed here may reach the game underneath */
+const own=e=>{if(gone)return;e.stopImmediatePropagation();if(e.type==='keydown'&&!e.repeat&&/^( |Enter|Escape)$/.test(e.key)&&!e.metaKey&&!e.ctrlKey){e.preventDefault();if(film)skip.click();else if(e.key==='Escape')return;else if(!again.hidden)again.click();else if(!play.hidden)play.click()}};for(const t of['keydown','keyup','mousedown','mouseup','mousemove','wheel','touchstart'])addEventListener(t,own,true);
+const show=(k,t)=>{bar.style.width=(k*100).toFixed(1)+'%';txt.textContent=t};
+const leave=()=>{if(gone===1||!ready)return;gone=2;pre.classList.add('gone');let v=vid.volume;const f=setInterval(()=>{v-=.1;if(v<=0){clearInterval(f);vid.pause();pre.remove()}else vid.volume=v},70);gone=1};
+/* the end of the credits, or somebody skips them: into the game if it is there, or else the title picture and the bar */
+const over=()=>{if(!film)return;film=0;skip.hidden=true;pre.classList.remove('film');if(ready)leave();else{let v=vid.volume;const f=setInterval(()=>{v-=.1;if(v<=0||gone){clearInterval(f);vid.pause()}else vid.volume=v},50)}};
+skip.onclick=over;vid.onended=over;vid.onerror=over;
+const start=()=>{play.hidden=true;low.hidden=false;say.textContent='';film=1;skip.hidden=false;window.ROME_FILM_SEEN=1;vid.src=FILM;pre.classList.add('film');vid.play().catch(over)};
+const fail=t=>{pre.classList.remove('film');vid.pause();low.hidden=true;play.hidden=true;say.textContent=t};
+if(!('DecompressionStream'in window)||!document.createElement('canvas').getContext('webgl2'))return fail('This browser is too old for Roma, or 3D graphics are switched off. Please try a new version of Chrome, Edge, Safari or Firefox on a laptop or desktop computer.');
+if(touch){say.textContent='Roma needs a keyboard and a mouse, or a game controller. It is made for a laptop or desktop computer, and will probably not work on a phone or tablet.';play.textContent='Try anyway';play.hidden=false;await new Promise(r=>play.onclick=r)}
+/* one file, with every byte counted. A connection that breaks or stands still for 20 seconds is tried again by itself three times, then the player is asked */
+const load=async([f,z])=>{let mine=0;const ab=new AbortController();let dog;const feed=()=>{clearTimeout(dog);dog=setTimeout(()=>ab.abort(),20000)};feed();try{const r=await fetch(f,{signal:ab.signal});if(!r.ok)throw new Error(f+' '+r.status);const count=new TransformStream({transform(c,o){feed();mine+=c.length;got+=c.length;o.enqueue(c)}});return await new Response(r.body.pipeThrough(count).pipeThrough(new DecompressionStream('gzip'))).blob()}catch(e){got-=mine;throw e}finally{clearTimeout(dog)}};
+const ask=()=>{bad++;pre.classList.add('bad');again.hidden=false;return new Promise(r=>addEventListener('rome-again',r,{once:true})).then(()=>{bad=0;pre.classList.remove('bad');again.hidden=true})};again.onclick=()=>dispatchEvent(new Event('rome-again'));
+const big=async f=>{for(let n=0;;n++){try{return await load(f)}catch(e){console.warn('download',e);if(n<3)await wait(1000*2**n);else{await ask();n=-1}}}};
+const run=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(new Error(src))};document.body.appendChild(s)});
+const sure=async src=>{for(let n=0;;n++){try{return await run(src)}catch(e){if(n<3)await wait(1000*2**n);else{await ask();n=-1}}}};
+const parts=Promise.all(FILES.map(big));
+if(back)low.hidden=false;else if(touch)start();else{say.textContent='Best on a laptop or desktop, with a keyboard and mouse or a controller. Turn the sound on.';play.hidden=false;low.hidden=false;play.onclick=()=>{start();if(ready)skip.textContent='Skip to the game'};play.focus()}
+const t=setInterval(()=>{const l=document.querySelector('#ui .load');if(window.GAME?.ready){clearInterval(t);ready=1;show(1,'Ready');if(film)skip.textContent='Skip to the game';else if(play.hidden)leave();return}
+if(bad)show(got/ALL,'The download stopped. Is the internet connection working?');else if(l){const w=parseFloat(l.querySelector('b').style.width)||0;show(w/100,`Building Rome: ${Math.round(w)}%`)}else show(got/ALL,got<ALL?`Downloading: ${Math.floor(got/ALL*100)}% (${MB(got)} of ${MB(ALL)} MB)`:'Download finished')},150);
+for(const s of STORY)await sure(s);for(const b of await parts){const u=URL.createObjectURL(new Blob([b],{type:'text/javascript'}));await run(u);URL.revokeObjectURL(u)}
+})();</script></body></html>
