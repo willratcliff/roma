@@ -34,3 +34,53 @@ body.pad,body.pad *{cursor:none!important}body.pad #ui *{pointer-events:none!imp
 .b0::before{content:'✕'}.b1::before{content:'○'}.b2::before{content:'□'}.b3::before{content:'△'}.b4::before{content:'L1'}.b5::before{content:'R1'}.b6::before{content:'L2'}.b7::before{content:'R2'}.b8::before{content:'Create'}.b9::before{content:'Options'}.bL::before{content:'Left stick'}.bR::before{content:'Right stick'}.bD::before{content:'D-pad'}.bU::before{content:'D-pad ▲'}.bX::before{content:'D-pad ◀ ▶'}
 .xb .b0::before{content:'A'}.xb .b1::before{content:'B'}.xb .b2::before{content:'X'}.xb .b3::before{content:'Y'}.xb .b4::before{content:'LB'}.xb .b5::before{content:'RB'}.xb .b6::before{content:'LT'}.xb .b7::before{content:'RT'}.xb .b8::before{content:'View'}.xb .b9::before{content:'Menu'}
 .b0::before,.b1::before,.b2::before,.b3::before{font-size:1.35em;line-height:.8;font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700}.b2:not(.xb *)::before{content:'';display:inline-block;width:.5em;height:.5em;border:.12em solid currentColor;vertical-align:.02em}.b1:not(.xb *)::before{content:'';display:inline-block;width:.54em;height:.54em;border:.12em solid currentColor;border-radius:50%;vertical-align:-.02em}.xb .b0::before,.xb .b1::before,.xb .b2::before,.xb .b3::before{font-size:1em}.xb .b2::before{content:'X'}
+/* words and title: begin */
+/* ═════════ words and title (30 December 2026): larger letters, one style for all story text, calm screen. Text size: --ts, set by the player ═════════ */
+:root{--ts:1;--plate:#130b07c7;--cs:calc(clamp(21px,4.26vh,72px)*var(--ts))}
+#ui{font-size:calc(clamp(15px,min(1.18vw,2.1vh),30px)*var(--ts))}
+.hud{font-size:1.06em}
+
+/* story text */
+#ui .psub,#ui .csub,#ui .talk,#ui .ramble{font-family:var(--serif);font-size:var(--cs);line-height:1.28;color:#fff6e2;text-shadow:0 1px 3px #000c;text-align:center;border:0;border-radius:0;box-shadow:none;background:linear-gradient(90deg,transparent 3%,#0e0805bd 21%,#0e0805c9 50%,#0e0805bd 79%,transparent 97%)}
+#ui .psub,#ui .csub{left:0;right:0;bottom:2.2vh;transform:none;max-width:none;padding:.28em 13vw .34em}#ui .psub .ln,#ui .csub .ln{display:block}
+body:not(.scene) #ui .psub{bottom:20vh}
+#ui .psub b,#ui .csub b,#ui .talk .who,#ui .ramble b{display:block;position:static;padding:0;margin:0 0 .1em;background:none;font:600 .62em/1.25 var(--cap);color:var(--gold);letter-spacing:.06em}
+#ui .talk{left:0;right:0;bottom:2.2vh;width:auto;max-width:none;min-height:0;transform:none;padding:.4em 13vw .55em}#ui .talk .tx{font-size:1em;line-height:1.28;min-height:2.56em}#ui .talk .go{right:14vw;bottom:.25em;font-size:.8em}#ui .talk .ch{align-items:center;gap:.12em;margin-top:.1em}#ui .talk .ch button{font-size:.86em;text-align:center;padding:.2em .9em;text-shadow:none}#ui .talk .ch:not(:empty){margin-bottom:.1em}
+#ui .ramble{left:0;right:0;bottom:2.2vh;transform:none;width:auto;max-width:none;padding:.28em 19vw .34em;font-size:calc(var(--cs)*.86);background:linear-gradient(90deg,transparent 15%,#0e0805bd 27%,#0e0805c9 50%,#0e0805bd 73%,transparent 85%)}#ui .ramble .ln{display:block}
+#ui .livcall{font-size:calc(var(--cs)*.9);border-left:0;background:var(--plate);padding:.25em .8em .3em}#ui .livcall b{font:600 .62em/1.25 var(--cap);color:var(--gold)}
+#ui .pskip,#ui .cskip,#ui .fskip{font-size:.92em;right:1.4em;bottom:1.6vh}#ui .pcard p{font-size:1.6em}body.scene #ui .tips{bottom:22vh}
+
+/* what is on the screen while playing: one family of plates */
+.vitals{left:1.4em;top:1.3em;background:var(--plate);border-radius:5px;padding:.5em .9em .55em;margin:0}.vitals .bar:last-of-type{margin-bottom:0}.nm{font-size:1.2em}.nm span{font-size:.84em}
+.compass{top:.5em;width:34em;padding:0;background:linear-gradient(90deg,transparent,#130b07c2 16%,#130b07c2 84%,transparent) 0 0/100% 42% no-repeat}
+.obj{right:1.4em;top:1.3em;background:var(--plate);border-radius:5px;padding:.55em .9em .6em;max-width:18em;text-shadow:none}.obj h4{font-size:1.08em}.obj .x{font-size:.94em}
+.prompt{background:var(--plate);border-radius:5px;font-size:1.16em}.tips{background:var(--plate);border-radius:5px;text-shadow:none;font-size:1.06em}.toast{background:var(--plate);border-radius:5px;border-left:0}.toast b{color:var(--gold)}.toast span{font-size:.96em}
+.weap{right:1.4em;bottom:1.3em;background:var(--plate);border-radius:5px;padding:.4em .9em .5em;text-shadow:none}.weap:empty{display:none}#ui .foodb{right:1.4em;bottom:5.6em;background:var(--plate);border-radius:5px}
+.mini{left:1.3em;bottom:1.2em;width:13em;height:13em}.minitag{left:13.6em;bottom:1.3em;background:var(--plate);border-radius:5px;padding:.25em .6em;text-shadow:none}.minitag kbd{margin-right:.45em}.toasts{left:1.4em;bottom:15.4em}
+.foe{font-size:.96em}.foe div{margin-top:.38em;height:.48em}.foe span{background:var(--plate);border-radius:4px;padding:.05em .5em}#ui .boss{top:14.5%}#ui .qeye{top:14%}#ui .lot{top:13.5%}.count{top:14.5%;background:var(--plate);border-radius:5px;padding:.1em .6em}.count:empty{display:none}
+/* nothing that is not needed: at rest his health, weapon and food step back, and in scenes everything does */
+.vitals,.weap,.minitag{transition:opacity .5s}.hud.calm .vitals,.hud.calm .weap,.hud.calm .foodb,.hud.known .minitag{opacity:0}
+body.scene .hud,body.cut .hud,#ui.film .hud{opacity:0!important;transition:none}
+
+/* title page */
+.title{background:linear-gradient(90deg,#120b07bd,#120b0788 26%,#120b0738 46%,transparent 62%);padding-left:6.5vw}.title .in{width:27em;font-size:1.12em}
+.title h1{font-size:5em;letter-spacing:.02em}.title h1 .roma{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 3px 10px #000a)}.title h1+.sub{margin:.9em 0 1.7em;padding-top:.8em;border-top:1px solid #e9c46a88}
+.title .row{font-size:1.24em;padding:.5em .8em;text-shadow:0 1px 4px #000a}.title .row.on{text-shadow:none}.title .row small{font-size:.74em;opacity:.9}.title .note{font-size:1em}.title .note:empty{display:none}
+.load h1{font-size:4.4em;margin:0}.load h1 .roma{display:block;width:5.4em;height:auto}.load p{font-size:1.15em}
+/* pages */
+.card{font-size:.94em;max-height:92vh}.card .row{padding:.5em 1em}.card,.side{scrollbar-width:thin;scrollbar-color:#a3322a88 transparent}
+#ui .psub .ln,#ui .csub .ln,#ui .talk .tx,.obj p,.tips,.toast span{text-wrap:balance}.tips{white-space:normal;width:max-content;max-width:42vw;text-align:center}.legend{white-space:normal;width:max-content;max-width:94%;text-align:center}.side{width:min(18em,30vw)}
+/* the opening in Pompeii has no food pouch */
+body.pom #ui .foodb{display:none}
+/* hints stand above what the old people are saying */
+#ui:has(.ramble[style*="opacity: 1"]) .tips{bottom:27%}
+/* words and title: end */
+/* clear text: begin */
+/* the hints that belong to a scene (next, skip) stand in the upper black bar, away from the words */
+#ui .pskip,#ui .cskip,#ui .fskip{top:0;bottom:auto;height:9vh;display:flex;align-items:center;white-space:pre}#ui.film .fskip{height:8.5vh}
+/* the hint about mouse or sound goes up while somebody is speaking */
+body:has(.psub.on,.csub.on,.talk:not(.off),.ramble[style*="opacity: 1"]) .quiet,body.scene .quiet,body.cut .quiet{top:11.5vh;bottom:auto}
+.quiet{max-width:92vw;text-align:center}
+/* the little arrow in a talk stands beside the words, not under their last line */
+#ui .talk .go{right:10.5vw}
+/* clear text: end */
